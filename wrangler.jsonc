@@ -12,7 +12,7 @@
     {
       "binding": "DB",
       "database_name": "kairo-hub-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "1c2f21d6-d341-432f-adbc-9c1f1c4a5ca2",
       "migrations_dir": "migrations"
     }
   ],
