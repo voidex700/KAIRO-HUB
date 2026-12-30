@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b16">
+  <meta name="description" content="KAIRO HUB؛ خانه بازی و ارتباط با یک حساب کاربری مشترک.">
+  <title>KAIRO HUB | خانه بازی و ارتباط</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card glass-panel">
+      <div class="brand-mark large-mark">K</div>
+      <p class="eyebrow center">ONE ACCOUNT · MANY EXPERIENCES</p>
+      <h1>KAIRO <span>HUB</span></h1>
+      <p class="auth-intro muted">به فضای بازی و ارتباط کایرو خوش آمدی.</p>
+      <div class="auth-tabs">
+        <button class="auth-tab active" type="button" data-auth-mode="login">ورود</button>
+        <button class="auth-tab" type="button" data-auth-mode="register">ساخت حساب</button>
+      </div>
+      <form id="authForm" class="form-stack">
+        <label id="displayNameWrap" class="hidden">نام نمایشی
+          <input id="displayNameInput" name="displayName" type="text" maxlength="40" autocomplete="name" placeholder="نامی که دیگران می‌بینند">
+        </label>
+        <label>نام کاربری
+          <input id="usernameInput" name="username" type="text" minlength="3" maxlength="24" autocomplete="username" required placeholder="مثلاً kairo_user">
+        </label>
+        <label>رمز عبور
+          <input id="passwordInput" name="password" type="password" minlength="8" maxlength="128" autocomplete="current-password" required placeholder="حداقل ۸ نویسه">
+        </label>
+        <button id="authSubmit" class="primary-button full-button" type="submit">ورود به حساب <span>←</span></button>
+        <p id="authMessage" class="form-message" role="status"></p>
+      </form>
+      <p class="tiny muted">حساب خود را فقط در دستگاه‌های مطمئن باز نگه دار.</p>
+    </div>
+  </section>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar glass-panel">
+      <a class="brand" href="#home" aria-label="KAIRO HUB">
+        <span class="brand-mark">K</span>
+        <span><strong>KAIRO HUB</strong><small>PLAY · CONNECT · CREATE</small></span>
+      </a>
+      <div class="sidebar-label">فضای اصلی</div>
+      <nav class="main-nav" aria-label="منوی اصلی">
+        <button class="nav-item active" type="button" data-view="home"><span class="nav-icon">⌂</span> خانه</button>
+        <button class="nav-item" type="button" data-view="games"><span class="nav-icon">▦</span> مرکز بازی <span class="nav-count">25</span></button>
+        <button class="nav-item" type="button" data-view="chat"><span class="nav-icon">◌</span> لابی عمومی</button>
+        <button class="nav-item" type="button" data-view="support"><span class="nav-icon">✧</span> حمایت از کایرو</button>
+      </nav>
+      <div class="sidebar-label second-label">حساب کاربری</div>
+      <nav class="main-nav">
+        <button class="nav-item" type="button" data-view="profile"><span class="nav-icon">◎</span> پروفایل من</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-card"><span class="status-light"></span><div><b>وضعیت سرویس</b><small>اتصال به سرور آماده بررسی است</small></div></div>
+        <button id="logoutButton" class="logout-button" type="button"><span>خروج از حساب</span><span>↗</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div><p class="eyebrow">KAIRO UNIVERSE</p><h2 id="pageTitle">خانه</h2></div>
+        <div class="topbar-actions">
+          <div class="live-pill"><i></i> فضای کایرو</div>
+          <div class="user-chip"><span id="topAvatar" class="avatar">K</span><span><b id="topDisplayName">کاربر کایرو</b><small id="topUsername">@username</small></span></div>
+        </div>
+      </header>
+      <main id="viewRoot" class="view-root" tabindex="-1"></main>
+      <footer class="footer"><span>© 2026 KAIRO HUB</span><span>یک حساب، چندین تجربه</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

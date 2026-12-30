@@ -1,0 +1,13 @@
+KAIRO HUB DEPLOY CHECKLIST
+
+[ ] ZIP extracted
+[ ] ZIP contents (not the outer folder) uploaded to repository root
+[ ] wrangler.jsonc database_id replaced with the actual D1 Database ID
+[ ] Cloudflare build command set to: npm install
+[ ] Cloudflare deploy command set to: npx wrangler d1 migrations apply kairo-hub-db --remote && npx wrangler deploy
+[ ] Deployment succeeded
+[ ] /api/health returns ok: true and database: connected
+[ ] /api/games returns 25 entries
+[ ] Test account registration and login
+[ ] Test a public lobby message
+[ ] Test support request submission
